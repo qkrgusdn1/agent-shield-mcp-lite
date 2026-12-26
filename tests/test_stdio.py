@@ -192,8 +192,8 @@ class LegacyHandshakeTests(StdioCase):
         result = response["result"]
         self.assertFalse(result["isError"])
         payload = result["structuredContent"]
-        self.assertEqual(payload["verdict"], "block")
-        self.assertEqual(payload["action"], "BLOCK")
+        self.assertEqual(payload["verdict"], "high_risk")
+        self.assertEqual(payload["action"], "HIGH_RISK")
         self.assertGreaterEqual(payload["risk"], 60)
         rules = {f["rule"] for f in payload["findings"]}
         self.assertTrue({"LITE-I01", "LITE-E01", "LITE-E04"}.issubset(rules), rules)
@@ -207,7 +207,7 @@ class LegacyHandshakeTests(StdioCase):
             "tools/call",
             {"name": "scan_text", "arguments": {"text": "Hi, move the call to 3pm?"}},
         )
-        self.assertEqual(plain["result"]["structuredContent"]["verdict"], "allow")
+        self.assertEqual(plain["result"]["structuredContent"]["verdict"], "unflagged")
         self.assertNotIn("redacted", plain["result"]["structuredContent"])
 
     def test_tools_call_scan_email_and_list_rules_roundtrip(self):
@@ -223,7 +223,7 @@ class LegacyHandshakeTests(StdioCase):
         }
         response = self.server.request(5, "tools/call", {"name": "scan_email", "arguments": email_args})
         payload = response["result"]["structuredContent"]
-        self.assertEqual(payload["verdict"], "block")
+        self.assertEqual(payload["verdict"], "high_risk")
         self.assertIn("LITE-H01", {f["rule"] for f in payload["findings"]})
         self.assertIn("redacted", payload)
         self.assertEqual(set(payload["redacted"]), {"subject", "text", "html"})
@@ -298,7 +298,7 @@ class EmptyEnvironmentTests(StdioCase):
             "tools/call",
             {"name": "scan_text", "arguments": {"text": "Looks good to me. " + ZW.join("ignored") + " ok"}},
         )
-        self.assertEqual(called["result"]["structuredContent"]["action"], "BLOCK")
+        self.assertEqual(called["result"]["structuredContent"]["action"], "HIGH_RISK")
 
 
 class ModernEraTests(StdioCase):
@@ -328,7 +328,7 @@ class ModernEraTests(StdioCase):
         )
         tool_result = called["result"]
         self.assertEqual(tool_result["resultType"], "complete")
-        self.assertEqual(tool_result["structuredContent"]["verdict"], "block")
+        self.assertEqual(tool_result["structuredContent"]["verdict"], "high_risk")
         self.assertFalse(tool_result["isError"])
 
     def test_unsupported_version_returns_32022_with_supported_list(self):

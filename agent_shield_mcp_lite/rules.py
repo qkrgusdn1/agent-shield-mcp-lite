@@ -1,6 +1,6 @@
 """Agent Shield Lite rule catalog.
 
-Vendored unchanged from agent-shield-lite 0.1.1 (MIT, same author).
+Vendored unchanged from agent-shield-lite 0.2.0 (MIT, same author).
 
 Eight small rules in three layers, written to be read:
 

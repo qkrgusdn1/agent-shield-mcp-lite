@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-shield-mcp-lite"
-version = "0.1.0"
-description = "Deterministic 8-rule prompt-injection and secret-exfiltration scanner for e-mail and untrusted text, exposed as a local stdio MCP server."
+version = "0.2.0"
+description = "Deterministic 8-rule prompt-injection and secret-exfiltration scanner for e-mail and untrusted text, exposed as a local stdio MCP server. Advisory verdicts: unflagged / flagged / high_risk."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

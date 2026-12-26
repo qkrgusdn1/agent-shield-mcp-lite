@@ -197,7 +197,7 @@ class EngineScopeTests(unittest.TestCase):
 
     def test_engine_is_attributed_to_the_mit_lite_release(self):
         engine = read_text(os.path.join(REPO_ROOT, "agent_shield_mcp_lite", "engine.py"))
-        self.assertIn("agent-shield-lite 0.1.1", engine)
+        self.assertIn("agent-shield-lite 0.2.0", engine)
         self.assertIn("MIT", engine)
         self.assertEqual(engine.count("def scan_text("), 1)
         self.assertEqual(engine.count("def scan_email("), 1)
@@ -244,6 +244,7 @@ class HygieneTests(unittest.TestCase):
             "glama.json",
             "server.json",
             "CHANGELOG.md",
+            "DEFENSE_IN_DEPTH.md",
             ".gitignore",
             ".dockerignore",
             ".github/workflows/ci.yml",
