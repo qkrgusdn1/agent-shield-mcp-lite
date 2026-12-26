@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qkrgusdn1/agent-shield-mcp-lite",
+  "title": "Agent Shield Lite MCP",
+  "description": "Deterministic 8-rule prompt-injection and secret-exfiltration scanner for e-mail and untrusted text.",
+  "repository": {
+    "url": "https://github.com/qkrgusdn1/agent-shield-mcp-lite",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "agent-shield-mcp-lite",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

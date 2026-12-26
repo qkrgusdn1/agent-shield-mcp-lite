@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-shield-mcp-lite"
+version = "0.1.0"
+description = "Deterministic 8-rule prompt-injection and secret-exfiltration scanner for e-mail and untrusted text, exposed as a local stdio MCP server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Hyunwoo Park" }]
+keywords = ["mcp", "model-context-protocol", "prompt-injection", "llm-security", "email", "dlp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/qkrgusdn1/agent-shield-mcp-lite"
+Repository = "https://github.com/qkrgusdn1/agent-shield-mcp-lite"
+Issues = "https://github.com/qkrgusdn1/agent-shield-mcp-lite/issues"
+Changelog = "https://github.com/qkrgusdn1/agent-shield-mcp-lite/blob/main/CHANGELOG.md"
+
+[project.scripts]
+agent-shield-mcp-lite = "agent_shield_mcp_lite.server:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_shield_mcp_lite*"]
