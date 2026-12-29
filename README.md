@@ -15,6 +15,8 @@ A local **stdio MCP server** that runs eight deterministic rules over untrusted 
 [![license](https://img.shields.io/badge/license-MIT-111111?style=flat)](https://github.com/qkrgusdn1/agent-shield-mcp-lite/blob/main/LICENSE)
 ![python](https://img.shields.io/badge/python-3.9%2B-111111?style=flat)
 [![CI](https://github.com/qkrgusdn1/agent-shield-mcp-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/qkrgusdn1/agent-shield-mcp-lite/actions/workflows/ci.yml)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qkrgusdn1-agent-shield-mcp-lite-7770f6dc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qkrgusdn1-agent-shield-mcp-lite-7770f6dc)
+
 
 ---
 
