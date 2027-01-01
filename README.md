@@ -26,10 +26,10 @@ A local **stdio MCP server** that runs eight deterministic rules over untrusted 
 ### 1. Install
 
 ```bash
-pip install agent-shield-mcp-lite
+pip install git+https://github.com/qkrgusdn1/agent-shield-mcp-lite.git
 ```
 
-This installs the `agent-shield-mcp-lite` command. No other packages are needed. (No install? Clone the repository and run `python -m agent_shield_mcp_lite`, or use Docker below.)
+This installs the `agent-shield-mcp-lite` command straight from this repository (the package is not on PyPI yet). No other packages are needed. (No install? Clone the repository and run `python -m agent_shield_mcp_lite`, or use Docker below.)
 
 ### 2. Claude Desktop
 
@@ -318,7 +318,7 @@ server.json          Official MCP Registry entry (io.github.qkrgusdn1/agent-shie
 DEFENSE_IN_DEPTH.md  where the scanner fits beside permission modes (read_only / no_send)
 .github/workflows/ci.yml   unittest on Python 3.9, 3.12 and 3.13
 LICENSE              MIT
-pyproject.toml       pip install agent-shield-mcp-lite
+pyproject.toml       package metadata and console script
 ```
 
 The scanner engine is the MIT-licensed Agent Shield Lite code (0.2.0), vendored unchanged so the package installs in one step with no dependencies.
